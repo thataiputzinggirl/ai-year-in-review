@@ -103,27 +103,39 @@ Why a code block? It's the one format both ChatGPT and Claude copy cleanly in a 
 
 ## Rather do it all inside ChatGPT?
 
-You can also have ChatGPT build the whole story itself with Sites. Start a new chat, switch the toggle at the top from Chat to Work, type @Sites, then paste this:
+You can also have ChatGPT build the whole story itself with Sites. Start a new chat, switch the toggle at the top from Chat to Work, type @Sites and pick **Sites** from the list, then paste this:
 
 ```text
-Make my 2026 Year in Review from what you remember about me and our chats this year, as an interactive story I can tap through on my phone. Only use what you actually know. Write "about" before any estimate, and skip a slide instead of guessing.
+Make my 2026 Year in Review from what you remember about me and our chats this year, as an interactive story I can tap through on my phone. Only use what you actually know, and skip a slide instead of guessing. Estimates are fine for numbers, just write "about" in front of them. Leave out anything I wouldn't want on a public post, like passwords, addresses, account numbers or details about my health or finances.
 
 One idea per screen:
-1. Cover: "Your 2026 with ChatGPT" and a "Let's go" button.
-2. About how many things I asked you to help with, huge on the screen.
-3. Where my year went (work, home, money, health, family, food, travel, learning, or other), as percentages.
-4. My top 5 uses, ranked, one plain sentence each.
-5. My most useful chat: what I asked, what we figured out, and what it helped me do.
-6. Three things I learned by asking you.
-7. Unfinished business: things I started asking about and never came back to.
+1. Cover: "2026 Year in Review" and "with ChatGPT".
+2. About how many things I asked you to help with, huge on the screen, plus the thing I asked about most.
+3. Where my year went (work, home, money, health, family, food, travel, learning or other), as a donut chart with percentages.
+4. My top 5 uses, ranked.
+5. My most useful chat, as two chat bubbles: what I asked, and what it helped me do.
+6. Up to three things I learned by asking you that I could use again. Write them so a stranger would get it.
+7. Unfinished business: up to three things I started and never came back to, and how far I got.
 8. How my asking changed, plus one tip.
-9. My 2027 plan: three everyday tasks I still do by hand that you could help with.
-10. A 9:16 share card with my top use, my most useful chat and my 2027 plan.
+9. The verdict: which type of AI user I am. Pick the one my year has the most evidence for, even if it stings, then give me one dry, funny line about it and two facts from my year as Exhibit A and Exhibit B. The types:
+   - The Serial Starter: I start far more than I finish
+   - The One More Tweaker: I ask for round after round of changes on anything
+   - The Tone Checker: I mostly want help rewording emails, texts and replies
+   - The Second Opinion Shopper: I ask the same thing again until the answer changes
+   - The Hint Dropper: I ask vaguely, then correct you
+   - The Debate Settler: I check facts and ask who is right
+   - The Professional Planner: I plan trips, meals or budgets with little follow-through
+   - The Tiny CEO: I hand you whole jobs to run
+   - The Stranger: you barely remember anything about me
+10. My 2027 plan: up to three chores I still do by hand that you could set up to run for me. Skip anything you already do.
+11. A 9:16 share card with my type and its line in a black box, then my big number, top use, most useful chat and 2027 plan in a two by two grid.
 
-The look: tall 9:16 phone screens in a bold neon style, deep purple and black backgrounds with blocks of hot pink, lime green, orange, yellow and cyan, oversized numbers, starburst and sticker shapes, a thick rounded bold font and animated slides. Tap right to go forward and left to go back, with progress bars across the top. Use no logos.
+Write it like a funny friend who knows me well: plain words, contractions and short lines. Never set up a contrast like "You don't X. You Y." or "It's not X, it's Y". Never joke about my health, money, relationships or looks.
+
+The look: tall 9:16 phone screens in flat neon with no glows or shadows. Use near black, lime green, blue, pink, orange and violet, with one color leading each screen, black text on the bright ones, oversized numbers, a bold wide font and rounded cards. The share card is all lime green with black text. Animate each slide in. Tap right to go forward and left to go back, with progress bars across the top. Use no logos.
 ```
 
-Just a heads up, ChatGPT draws a new design every time you run it, so it won't look like the page above, and I made mine on ChatGPT Plus and haven't tested Sites on the free plan.
+Just a heads up, ChatGPT draws a new design every time you run it, so it won't match the page above. If Sites can't publish yours (that happened to me once), it gives you a file you can open in your browser instead. I made mine on ChatGPT Plus and haven't tested Sites on the free plan.
 
 ## How I made it
 
