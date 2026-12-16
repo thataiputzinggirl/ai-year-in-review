@@ -1,12 +1,14 @@
 // Draws the 9:16 share card on a canvas, so people can save it as a real image
 // instead of screenshotting. Everything is drawn in the browser; nothing is uploaded.
-// The card: a lime header, the big number, the headline and three colored rows.
+// The card: solid lime with black text, the verdict in a black panel, then four findings
+// in a two by two grid of light black tiles.
 
 export const SITE_URL = "thataiputzinggirl.github.io/ai-year-in-review";
 
-const W = 1080, H = 1920, PAD = 60, GAP = 24;
-const C = { bg: "#0B0D09", card: "#171A14", lime: "#C6FF3D", blue: "#2F7BFF", pink: "#FF5CB8", orange: "#FF8A3D", violet: "#A877FF", ink: "#0B0D09", white: "#FFFFFF", soft: "rgba(255,255,255,0.62)" };
-const F = 'Satoshi, "Avenir Next", "Helvetica Neue", Arial, sans-serif';
+const W = 1080, H = 1920, P = 72;
+const C = { lime: "#C6FF3D", ink: "#0B0D09", white: "#FFFFFF", tile: "rgba(11,13,9,0.13)", line: "rgba(11,13,9,0.3)" };
+const FB = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
+const DISPLAY = `"Clash Display", ${FB}`, BODY = `"Switzer", ${FB}`, MONO = '"JetBrains Mono", Menlo, monospace';
 
 function wrap(ctx, text, maxW, maxLines) {
   const words = String(text).split(" ");
@@ -27,14 +29,23 @@ function wrap(ctx, text, maxW, maxLines) {
   return lines;
 }
 
-function rr(ctx, x, y, w, h, r, fill) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
-
-function lines(ctx, text, x, y, { size, weight = 700, color, maxW, max = 2, lh = 1.15 }) {
-  ctx.font = `${weight} ${size}px ${F}`; ctx.fillStyle = color;
-  const ls = wrap(ctx, text, maxW, max);
-  ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh));
-  return y + ls.length * size * lh;
+// Same number of lines, but evened out, so no line ends up with one lonely word.
+function balance(ctx, text, maxW, maxLines) {
+  const best = wrap(ctx, text, maxW, maxLines);
+  let out = best;
+  for (let w = maxW - 10; w > maxW * 0.5; w -= 10) {
+    const t = wrap(ctx, text, w, 99);
+    if (t.length > best.length || best.join(" ") !== t.join(" ")) break;
+    out = t;
+  }
+  return out;
 }
+
+// Clash Display sets its words tight, so they get a little more air.
+function display(ctx, size) { ctx.font = `600 ${size}px ${DISPLAY}`; ctx.wordSpacing = `${(size * 0.08).toFixed(1)}px`; }
+function plain(ctx, font) { ctx.font = font; ctx.wordSpacing = "0px"; }
+
+function rr(ctx, x, y, w, h, r, fill) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
 
 function hatch(ctx, x, y, w, h, r) {
   ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip();
@@ -43,83 +54,104 @@ function hatch(ctx, x, y, w, h, r) {
   ctx.restore();
 }
 
-// A labeled row: small caps label, then the text, on a solid neon block.
-function row(ctx, y, label, body, bg, fg) {
-  ctx.font = `700 42px ${F}`;
-  const ls = wrap(ctx, body, W - 144 - 88, 2);
-  const h = 160 + (ls.length - 1) * 52;
-  rr(ctx, 72, y, W - 144, h, 40, bg);
-  ctx.fillStyle = fg;
-  ctx.globalAlpha = 0.75; ctx.font = `700 28px ${F}`;
-  ctx.fillText(label.toUpperCase(), 72 + 44, y + 60);
-  ctx.globalAlpha = 1; ctx.font = `700 42px ${F}`;
-  ls.forEach((l, i) => ctx.fillText(l, 72 + 44, y + 120 + i * 52));
-  return y + h + 22;
+// A finding in the grid: a small label on top, then the text as large as the tile allows.
+function tile(ctx, x, y, w, h, t) {
+  const pad = 36, inner = w - pad * 2;
+  rr(ctx, x, y, w, h, 40, C.tile);
+  ctx.fillStyle = C.ink;
+  plain(ctx, `700 26px ${MONO}`);
+  ctx.fillText(t.label.toUpperCase(), x + pad, y + 60);
+  const top = y + 84, room = h - 84 - 30;
+  let size = t.big ? 144 : 52, ls;
+  const fits = () => {
+    display(ctx, size);
+    ls = wrap(ctx, t.text, inner, 9);
+    return ls.length * size * 1.1 + (t.sub ? 40 : 0) <= room && ls.every((l) => ctx.measureText(l).width <= inner);
+  };
+  while (!fits() && size > 24) size -= 2;
+  ls.forEach((l, i) => ctx.fillText(l, x + pad, top + size * 0.84 + i * size * 1.1));
+  if (t.sub) { plain(ctx, `600 29px ${BODY}`); ctx.fillText(t.sub, x + pad, top + size * 0.84 + 52); }
 }
 
 export async function drawCard(y) {
   try {
-    await Promise.all([document.fonts.load(`900 200px ${F}`), document.fonts.load(`700 42px ${F}`), document.fonts.load(`500 30px ${F}`)]);
+    await Promise.all([document.fonts.load(`600 200px ${DISPLAY}`), document.fonts.load(`600 42px ${BODY}`), document.fonts.load(`700 26px ${MONO}`)]);
   } catch { /* fallback fonts are fine */ }
 
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d");
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  const P = 72;
+  const full = W - P * 2;
+  ctx.fillStyle = C.lime; ctx.fillRect(0, 0, W, H);
 
-  // Lime header panel, like the cover slide.
-  const panelH = 570;
-  rr(ctx, P, P, W - P * 2, panelH, 64, C.lime);
-  hatch(ctx, W - P - 330, P, 330, 330, 64);
+  // Header, like the cover slide: the striped shape in the corner and the year on top of it.
+  hatch(ctx, W - 400, -110, 520, 500, 110);
   ctx.fillStyle = C.ink;
-  ctx.font = `900 250px ${F}`;
-  ctx.fillText(String(y.year), P + 50, P + 285);
-  ctx.font = `900 96px ${F}`;
-  ctx.fillText("Year in Review", P + 54, P + 400);
-  const tag = `with ${y.madeWith}${y.name ? `  \u00B7  ${y.name}` : ""}`;
-  ctx.font = `700 34px ${F}`;
-  const tw = ctx.measureText(tag).width;
-  rr(ctx, P + 54, P + 448, tw + 64, 74, 37, C.ink);
-  ctx.fillStyle = C.lime; ctx.fillText(tag, P + 86, P + 497);
+  ctx.font = `700 30px ${MONO}`;
+  ctx.fillText(`${y.name ? `${y.name}'s year ` : "My year "}with ${y.madeWith}`.toUpperCase(), P, 112);
+  ctx.letterSpacing = "-8px";
+  ctx.font = `600 290px ${DISPLAY}`;
+  ctx.fillText(String(y.year), P - 10, 356);
+  ctx.letterSpacing = "-2px";
+  display(ctx, 104);
+  ctx.fillText("Year in Review", P - 2, 476);
+  ctx.letterSpacing = "0px";
 
-  // The middle is drawn on its own layer, then fitted between the panel and the footer.
-  const mid = document.createElement("canvas");
-  mid.width = W; mid.height = H;
-  const m = mid.getContext("2d");
-  // One reading path on one left edge: the number, then the story, then the details.
-  let yy = 0;
-  if (y.asked) {
-    const n = y.asked.toLocaleString("en-US");
-    m.font = `900 ${n.length > 4 ? 170 : 210}px ${F}`;
-    m.fillStyle = C.blue;
-    m.fillText(n, P - 6, yy + 172);
-    m.fillStyle = C.white; m.font = `700 42px ${F}`;
-    m.fillText("things I asked for help with", P, yy + 232);
-    yy += 274;
+  // The lead: the verdict in its black panel, or the headline when the reply has no verdict.
+  let yy = 532;
+  if (y.verdict) {
+    const pad = 48, inner = full - pad * 2;
+    // Long names step down in size until they fit on two lines, so a name is never cut off.
+    let nm, size = 124;
+    do { size -= 4; display(ctx, size); nm = wrap(ctx, y.verdict.name, inner, 2); } while ((nm.join(" ") !== y.verdict.name || nm.some((l) => ctx.measureText(l).width > inner)) && size > 60);
+    const step = size * 0.98;
+    plain(ctx, `600 42px ${BODY}`);
+    const jl = balance(ctx, `\u201C${y.verdict.judgment}\u201D`, inner, 4);
+    const nameTop = 96 + size * 0.86, quoteTop = nameTop + (nm.length - 1) * step + 78;
+    const h = quoteTop + (jl.length - 1) * 54 + 52;
+    rr(ctx, P, yy, full, h, 48, C.ink);
+    ctx.fillStyle = C.white;
+    plain(ctx, `700 28px ${MONO}`);
+    ctx.fillText(`According to ${y.madeWith}, I'm`.toUpperCase(), P + pad, yy + 72);
+    display(ctx, size);
+    nm.forEach((l, i) => ctx.fillText(l, P + pad - 4, yy + nameTop + i * step));
+    plain(ctx, `600 42px ${BODY}`);
+    jl.forEach((l, i) => ctx.fillText(l, P + pad, yy + quoteTop + i * 54));
+    yy += h + 22;
+  } else if (y.headline) {
+    // No type in the reply, so the headline takes the black panel instead.
+    const pad = 48, step = 76;
+    display(ctx, 70);
+    const hl = balance(ctx, y.headline, full - pad * 2, 4);
+    const h = 170 + (hl.length - 1) * step + 56;
+    rr(ctx, P, yy, full, h, 48, C.ink);
+    ctx.fillStyle = C.white;
+    plain(ctx, `700 28px ${MONO}`);
+    ctx.fillText("MY YEAR IN ONE LINE", P + pad, yy + 72);
+    display(ctx, 70);
+    hl.forEach((l, i) => ctx.fillText(l, P + pad - 2, yy + 162 + i * step));
+    yy += h + 22;
   }
-  if (y.headline) {
-    m.fillStyle = "rgba(255,255,255,0.16)"; m.fillRect(P, yy, W - P * 2, 2);
-    m.font = `700 46px ${F}`; m.fillStyle = C.white;
-    const hl = wrap(m, `\u201C${y.headline}\u201D`, W - P * 2, 3);
-    hl.forEach((l, i) => m.fillText(l, P, yy + 76 + i * 58));
-    yy += 76 + (hl.length - 1) * 58 + 48;
-  }
-  if (y.topUses[0]) yy = row(m, yy, "My top use", y.topUses[0].use, C.pink, C.ink);
-  if (y.useful.helped || y.useful.asked) yy = row(m, yy, "My most useful chat", y.useful.helped || y.useful.asked, C.orange, C.ink);
-  if (y.plan[0]) yy = row(m, yy, `My ${y.year + 1} plan`, y.plan[0].task, C.violet, C.ink);
-  yy -= 20;
 
-  // If the middle runs long, shrink it to fit instead of dropping a block.
-  const top = P + panelH + 50, bottom = H - 200, room = bottom - top;
-  const k = Math.min(1, room / Math.max(1, yy));
-  const dw = W * k, dh = yy * k;
-  ctx.drawImage(mid, 0, 0, W, yy, P * (1 - k), top + (room - dh) / 2, dw, dh);
+  // The findings: a two by two grid that fills the space above the footer.
+  // A missing finding is left out, and an odd last one takes the full width.
+  const tiles = [];
+  if (y.asked) tiles.push({ label: "My big number", text: y.asked.toLocaleString("en-US"), sub: "things I asked for help with", big: true });
+  if (y.topUses[0]) tiles.push({ label: "My top use", text: y.topUses[0].use });
+  if (y.useful.helped || y.useful.asked) tiles.push({ label: "My most useful chat", text: y.useful.helped || y.useful.asked });
+  if (y.plan[0]) tiles.push({ label: `My ${y.year + 1} plan`, text: y.plan[0].task });
+  const g = 22, rows = Math.ceil(tiles.length / 2), colW = (full - g) / 2;
+  const tileH = Math.min(380, (H - 166 - 40 - yy - g * (rows - 1)) / Math.max(1, rows));
+  tiles.forEach((t, i) => {
+    const alone = i === tiles.length - 1 && i % 2 === 0;
+    tile(ctx, P + (i % 2) * (colW + g), yy + Math.floor(i / 2) * (tileH + g), alone ? full : colW, tileH, t);
+  });
 
   // Footer: the link, no barcode.
-  ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(P, H - 170, W - P * 2, 2);
-  ctx.font = `700 30px ${F}`; ctx.fillStyle = C.lime; ctx.fillText("Make yours free", P, H - 106);
-  ctx.font = `500 28px ${F}`; ctx.fillStyle = C.white; ctx.fillText(SITE_URL, P, H - 62);
+  ctx.fillStyle = C.line; ctx.fillRect(P, H - 166, full, 3);
+  ctx.fillStyle = C.ink;
+  display(ctx, 38); ctx.fillText("Make yours free", P, H - 106);
+  plain(ctx, `500 28px ${MONO}`); ctx.fillText(SITE_URL, P, H - 60);
 
   return cv;
 }

@@ -2,6 +2,8 @@
 // Chats wrap JSON in code fences, add a sentence before it, use curly quotes or leave a
 // trailing comma, so each of those gets a forgiving second try before we give up.
 
+import { ARCHETYPES } from "./archetypes.js";
+
 const str = (v, max = 240) => {
   if (v === null || v === undefined) return "";
   const s = String(v).replace(/\s+/g, " ").trim();
@@ -54,8 +56,41 @@ function stage(v) {
   return 1;
 }
 
+// The "You don't X. You Y." contrast is the biggest tell of AI writing. The prompt bans it, and
+// this catches any that slip through, so the page can use a line of our own instead.
+export function soundsLikeAI(t) {
+  const s = t.replace(/[\u2018\u2019]/g, "'");
+  return /\b(\w+n't|not|never|no longer)\b[^.;:!?]*[.;:!?,]\s*(you|you're|you've|it|it's|that's|this is|they|they're|i|i'm|just|but)\b/i.test(s)
+    || /\bnot (just|only|merely|simply)\b/i.test(s) || /,\s*not\b/i.test(s) || /\bless\b.+\bmore\b/i.test(s);
+}
+
+// Chats like to put a question mark on requests ("Open a tab for each receipt?"). Keep it only
+// when the line opens like a question.
+function asked(t) {
+  if (!/\?$/.test(t)) return t;
+  const opening = t.toLowerCase().split(" ").slice(0, 3).join(" ");
+  const isQuestion = /\b(who|what|when|where|why|how|which|whose|can|could|should|would|will|is|are|am|do|does|did|has|have|was|were|any)\b|\b(who|what|where|how|when)'s\b/.test(opening);
+  return isQuestion ? t : t.replace(/\?+$/, ".");
+}
+
+// Only a type from our list counts, with or without "The" and in any capitalization.
+// Anything else leaves the verdict slide out.
+function verdict(v) {
+  const key = (t) => str(t, 60).toLowerCase().replace(/[^a-z ]/g, "").replace(/^the /, "").trim();
+  const type = ARCHETYPES.find((a) => key(a.name) === key(v?.type));
+  if (!type) return null;
+  const judged = str(v.judgment, 110);
+  return {
+    name: type.name,
+    judgment: judged && !soundsLikeAI(judged) ? judged : type.line,
+    evidence: list(v.evidence, 2).map((x) => str(x, 64)).filter(Boolean)
+  };
+}
+
 export function normalize(d) {
-  const madeWith = /claude/i.test(str(d.made_with)) ? "Claude" : /chatgpt|gpt/i.test(str(d.made_with)) ? "ChatGPT" : str(d.made_with, 24) || "AI";
+  // Every slide and the card use this name. If the reply names both or neither, it just says "AI".
+  const by = str(d.made_with), isClaude = /claude/i.test(by), isGPT = /gpt/i.test(by);
+  const madeWith = isClaude && isGPT ? "AI" : isClaude ? "Claude" : isGPT ? "ChatGPT" : str(by, 24) || "AI";
 
   // At most 5 areas, so each gets its own color and they all fit on one screen.
   // The four biggest keep their names; everything else, including any "other", becomes Other.
@@ -89,12 +124,13 @@ export function normalize(d) {
     mostAsked: { thing: str(d.most_asked?.thing, 40), times: num(d.most_asked?.times) },
     split,
     topUses: list(d.top_uses, 5).map((x) => ({ use: str(typeof x === "string" ? x : x?.use, 48) })).filter((x) => x.use),
-    useful: { asked: str(muc.asked, 110), helped: str(muc.helped_you, 100) },
+    useful: { asked: asked(str(muc.asked, 110)), helped: str(muc.helped_you, 100) },
     lessons: list(d.lessons, 3).map((x) => str(typeof x === "string" ? x : x?.lesson, 90)).filter(Boolean),
     unfinished: list(d.unfinished, 3).map((x) => ({ thing: str(typeof x === "string" ? x : x?.thing, 48), stage: stage(x?.stage) })).filter((x) => x.thing),
     changed: { then: str(hyc.then, 60), now: str(hyc.now, 60), tip: str(hyc.tip, 90) },
-    plan: list(d.plan_2027, 3).map((x) => ({ task: str(typeof x === "string" ? x : x?.task, 48), how: str(x?.how, 60) })).filter((x) => x.task),
-    headline: str(d.headline, 80)
+    verdict: verdict(d.verdict),
+    plan: list(d.plan_2027, 3).map((x) => ({ task: str(typeof x === "string" ? x : x?.task, 48), how: str(x?.how, 100) })).filter((x) => x.task),
+    headline: soundsLikeAI(str(d.headline, 80)) ? "" : str(d.headline, 80)
   };
 }
 

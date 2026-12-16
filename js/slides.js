@@ -58,7 +58,7 @@ function bigNumber(y) {
     chip("The big number"),
     h("div", { class: "grow" }),
     anim(h("p", { class: "huge", "data-count": String(y.asked), style: `--digits:${Math.max(3, digits)}`, text: "0" })),
-    anim(h("p", { class: "big-label", text: "things you asked for help with" })),
+    anim(h("p", { class: "big-label", text: "things you asked for help with, give or take" })),
     h("div", { class: "grow" }),
     // A smaller fact that feeds the big number: the one thing behind the most of those asks.
     m.thing ? anim(h("div", { class: "fact" },
@@ -157,6 +157,22 @@ function changed(y) {
   );
 }
 
+// The verdict: which of the nine types they are, the judgment, and the receipts for it.
+function verdict(y) {
+  const v = y.verdict;
+  if (!v) return null;
+  return slide("verdict",
+    chip("The verdict", "dark"),
+    h("div", { class: "grow" }),
+    anim(h("p", { class: "verdict-lead", text: `${y.madeWith} reviewed your whole year. You are` })),
+    anim(h("h2", { class: "title verdict-name", text: v.name })),
+    anim(h("p", { class: "verdict-line", text: v.judgment })),
+    h("div", { class: "grow" }),
+    v.evidence.length ? h("div", { class: "exhibits" }, v.evidence.map((e, i) =>
+      anim(h("div", { class: "exhibit" }, h("span", { text: `Exhibit ${"AB"[i]}` }), h("p", { text: e }))))) : null
+  );
+}
+
 // The 2027 plan is a boarding pass from this year to next.
 function plan(y) {
   if (!y.plan.length) return null;
@@ -173,7 +189,7 @@ function plan(y) {
         h("div", {}, h("b", { text: p.task }), p.how ? h("p", { text: p.how }) : null))))
     )),
     h("div", { class: "grow" }),
-    anim(h("p", { class: "aside", text: `Ideas from ${y.madeWith}, not things that already happened.` }))
+    anim(h("p", { class: "aside", text: `${y.madeWith}'s ideas for next year. You still have to ask.` }))
   );
 }
 
@@ -192,6 +208,6 @@ function finale(y, actions) {
 
 export function buildSlides(y, actions) {
   // Arguments are built before slide() runs, so the stagger counter resets per builder here.
-  const builders = [cover, bigNumber, split, topUses, useful, lessons, unfinished, changed, plan, finale];
+  const builders = [cover, bigNumber, split, topUses, useful, lessons, unfinished, changed, verdict, plan, finale];
   return builders.map((b) => { step = 0; return b(y, actions); }).filter(Boolean);
 }

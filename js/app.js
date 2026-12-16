@@ -81,6 +81,9 @@ function play() {
 // the screen without anything running off it.
 function fit(el) {
   const content = el.querySelector(".content");
+  // Measure the big number at its final value, not wherever the count up happens to be.
+  const big = el.querySelector("[data-count]"), shown = big?.textContent;
+  if (big) big.textContent = parseInt(big.dataset.count, 10).toLocaleString("en-US");
   // Measured from layout boxes (not glyph ink or entrance transforms), so oversized
   // display numbers and mid-animation positions don't count as overflow.
   const over = () => {
@@ -93,6 +96,7 @@ function fit(el) {
     s -= 0.04;
     content.style.setProperty("--fit", s.toFixed(2));
   }
+  if (big) big.textContent = shown;
 }
 
 function countUp(el) {
@@ -111,7 +115,7 @@ function go(n) {
   slides.forEach((s, i) => s.classList.toggle("active", i === idx));
   [...barsEl.children].forEach((b, i) => { b.className = i < idx ? "done" : i === idx ? "now" : ""; });
   const cur = slides[idx];
-  story.classList.toggle("on-neon", /theme-(cover|uses|lessons|changed)/.test(cur.className));
+  story.classList.toggle("on-neon", /theme-(cover|uses|lessons|changed|verdict)/.test(cur.className));
   // Restart the entrance animations every time a slide is shown.
   cur.classList.remove("play"); void cur.offsetWidth; cur.classList.add("play");
   fit(cur);
@@ -146,7 +150,10 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") goHome();
 });
 
-addEventListener("resize", () => { if (!story.hidden && slides[idx]) fit(slides[idx]); });
+const refit = () => { if (!story.hidden && slides[idx]) fit(slides[idx]); };
+addEventListener("resize", refit);
+// On a first visit the fonts can land after a slide is already sized, so size it again.
+document.fonts?.addEventListener?.("loadingdone", refit);
 
 $("#copy").addEventListener("click", copyPrompt);
 $("#go").addEventListener("click", fromPaste);
