@@ -168,6 +168,6 @@ Want your own copy online? Upload this folder to a GitHub repository, then go to
 
 ## License and credits
 
-It's MIT licensed, so you can copy it, change it and share it. If you build your own version, keeping the "Made with Claude Code by That AI Putzing Girl" line is totally up to you.
+It's MIT licensed, so you can copy it, change it and share it. If you build your own version, keeping the "Made with Claude Code by @thataiputzinggirl" line is totally up to you.
 
 This isn't made by or connected to OpenAI, Anthropic or Spotify. It just reads the text you paste in.
