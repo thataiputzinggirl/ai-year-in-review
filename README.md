@@ -7,9 +7,9 @@ Your AI remembers way more about your year than you think. This turns everything
 It works on your phone, and you don't need to download anything or make an account.
 
 | | | |
-| --- | --- | --- |
-| ![The cover, with the year and which AI made it](docs/screenshots/cover.jpg) | ![About how many things you asked for help with, and your most-asked thing](docs/screenshots/big-number.jpg) | ![A donut chart of where your year went](docs/screenshots/where-your-year-went.jpg) |
-| ![Unfinished business, drawn as trips that never arrived](docs/screenshots/unfinished-business.jpg) | ![Your 2027 plan as a ticket from 2026 to 2027](docs/screenshots/2027-plan.jpg) | ![The share card you can save and post](docs/screenshots/share-card.jpg) |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/cover.jpg" height="420" alt="The cover, with the year and which AI made it"> | <img src="docs/screenshots/big-number.jpg" height="420" alt="About how many things you asked for help with, and your most-asked thing"> | <img src="docs/screenshots/where-your-year-went.jpg" height="420" alt="A donut chart of where your year went"> |
+| <img src="docs/screenshots/unfinished-business.jpg" height="420" alt="Unfinished business, drawn as trips that never arrived"> | <img src="docs/screenshots/2027-plan.jpg" height="420" alt="Your 2027 plan as a ticket from 2026 to 2027"> | <img src="docs/screenshots/share-card.jpg" height="420" alt="The share card you can save and post"> |
 
 These screenshots use a made-up sample year, so yours will show your own.
 
