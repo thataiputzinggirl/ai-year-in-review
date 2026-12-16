@@ -57,10 +57,21 @@ function stage(v) {
 export function normalize(d) {
   const madeWith = /claude/i.test(str(d.made_with)) ? "Claude" : /chatgpt|gpt/i.test(str(d.made_with)) ? "ChatGPT" : str(d.made_with, 24) || "AI";
 
-  let split = list(d.year_split, 8)
-    .map((x) => ({ area: str(x?.area, 24), percent: num(x?.percent) }))
+  // At most 5 areas, so each gets its own color and they all fit on one screen.
+  // The four biggest keep their names; everything else, including any "other", becomes Other.
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  let split = list(d.year_split, 12)
+    .map((x) => ({ area: cap(str(x?.area, 18)), percent: num(x?.percent) }))
     .filter((x) => x.area && x.percent > 0)
     .sort((a, b) => b.percent - a.percent);
+  const named = split.filter((x) => !/^other$/i.test(x.area));
+  if (split.length > 5 || (split.length === 5 && named.length < 5)) {
+    const keep = named.slice(0, 4);
+    const rest = split.filter((x) => !keep.includes(x)).reduce((t, x) => t + x.percent, 0);
+    split = rest > 0 ? [...keep, { area: "Other", percent: rest }] : keep;
+  } else {
+    split = [...named, ...split.filter((x) => /^other$/i.test(x.area))];
+  }
   const total = split.reduce((s, x) => s + x.percent, 0);
   if (total > 0 && total !== 100) {
     split = split.map((x) => ({ ...x, percent: Math.round((x.percent / total) * 100) }));

@@ -26,7 +26,7 @@ Reply with one code block and nothing else, filled in using this exact format:
 
 My most useful chat is the one that led to a real result in my life: something I did, decided, fixed or saved because of it. For each unfinished thing, pick the stage from whether I came back to it.
 
-Give me up to 5 top uses, 3 lessons, 3 unfinished things and 3 plan items, with year_split percentages that add up to 100.`;
+Give me up to 5 top uses, 3 lessons, 3 unfinished things and 3 plan items, with up to 5 year_split areas whose percentages add up to 100.`;
 
 export const SAMPLE = {
   made_with: "ChatGPT",
