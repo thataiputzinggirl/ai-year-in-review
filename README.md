@@ -1,0 +1,129 @@
+# Your 2026 Year in Review with ChatGPT or Claude
+
+Your AI remembers way more about your year than you think. This turns everything ChatGPT or Claude knows about you into a story you tap through on your phone: where your year actually went, what you kept asking for, your most useful chat, the stuff you started and never finished (yep, that part stings), and a plan for 2027. It ends with a share card you can save, if you're brave enough.
+
+### [Make yours free](https://thataiputzinggirl.github.io/ai-year-in-review/)
+
+It works on your phone, and you don't need to download anything or make an account.
+
+| | | |
+| --- | --- | --- |
+| ![The cover, with the year and which AI made it](docs/screenshots/cover.jpg) | ![About how many things you asked for help with, and your most-asked thing](docs/screenshots/big-number.jpg) | ![A donut chart of where your year went](docs/screenshots/where-your-year-went.jpg) |
+| ![Unfinished business, drawn as trips that never arrived](docs/screenshots/unfinished-business.jpg) | ![Your 2027 plan as a ticket from 2026 to 2027](docs/screenshots/2027-plan.jpg) | ![The share card you can save and post](docs/screenshots/share-card.jpg) |
+
+These screenshots use a made-up sample year, so yours will show your own.
+
+Hi, I'm Tracy, That AI Putzing Girl. I designed AI products inside Google and DeepMind, and now I teach you how to use AI for yourself. Come hang out with me on [YouTube](https://www.youtube.com/@thataiputzinggirl), [TikTok](https://www.tiktok.com/@thataiputzinggirl) and [Instagram](https://www.instagram.com/thataiputzinggirl), or get my AI tips in [my newsletter](https://www.thataiputzinggirl.com/newsletter).
+
+## How it works
+
+1. Open the [Year in Review page](https://thataiputzinggirl.github.io/ai-year-in-review/) and tap **Copy the prompt**.
+2. Start a new chat in ChatGPT or Claude, paste the prompt and send it. When it's done, tap the copy button on the code block it sends back.
+3. Go back to the page, paste the reply into the box and tap **Show my year**.
+
+Then tap the right side of the screen to go forward and the left side to go back. On the last screen, tap **Save my card** to keep your share card.
+
+Just want to see what it looks like first? Tap **Not ready? See a sample year** on the page.
+
+### What you need
+
+- **Memory turned on.** Your Year in Review only uses what your AI remembers about you and your past chats, so the more you've used it this year, the better it gets. Check that memory is on in your ChatGPT or Claude settings.
+- **ChatGPT or Claude.** The same prompt is written for both, and the cover says which one made it.
+
+## Your year stays on your phone
+
+This page has no server, no account and no tracking. When you paste in your reply, the page reads it right there in your browser to build your story, and nothing gets sent anywhere. It's only kept in that one browser tab, so close the tab and it's gone.
+
+And since all the code is right here on this page, anyone can check that for themselves.
+
+## The prompt
+
+This is the same prompt the **Copy the prompt** button gives you, so you can paste it straight from here too:
+
+```text
+Make my 2026 Year in Review. Look back at what you remember about me and our chats from this year.
+
+Only use what you actually know. If you don't know something, leave it empty instead of guessing. Talk to me as "you", keep it playful and very short, and leave out anything private like passwords, addresses or account numbers.
+
+Reply with one code block and nothing else, filled in using this exact format:
+
+{
+  "made_with": "ChatGPT or Claude, whichever you are",
+  "name": "my first name, or empty",
+  "year": 2026,
+  "things_asked": "about how many separate things I asked you to help with, as a number",
+  "most_asked": {"thing": "the one thing I asked you about most, 2 to 5 words", "times": "about how many times, as a number"},
+  "year_split": [{"area": "one word: work, home, money, health, family, food, travel, learning or other", "percent": 0}],
+  "top_uses": ["what I used you for, 2 to 5 words"],
+  "most_useful_chat": {"asked": "my question, 12 words max", "helped_you": "what it helped me do, 10 words max"},
+  "lessons": ["something I learned by asking you, 10 words max"],
+  "unfinished": [{"thing": "something I started asking about and never came back to, 2 to 5 words", "stage": "asked once, partway or almost done"}],
+  "how_you_changed": {"then": "how I asked in January, 6 words max", "now": "how I ask now, 6 words max", "tip": "one tip, 10 words max"},
+  "plan_2027": [{"task": "an everyday task you could take off my plate, 2 to 5 words", "how": "how you would do it, 8 words max"}],
+  "headline": "one playful line that sums up my year, 10 words max"
+}
+
+My most useful chat is the one that led to a real result in my life: something I did, decided, fixed or saved because of it. For each unfinished thing, pick the stage from whether I came back to it.
+
+Give me up to 5 top uses, 3 lessons, 3 unfinished things and 3 plan items, with year_split percentages that add up to 100.
+```
+
+Why a code block? It's the one format both ChatGPT and Claude copy cleanly in a single tap, and it lets the page do the design, so your Year in Review looks just as good no matter which AI wrote it.
+
+## Rather do it all inside ChatGPT?
+
+You can also have ChatGPT build the whole story itself with Sites. Start a new chat, switch the toggle at the top from Chat to Work, type @Sites, then paste this:
+
+```text
+Make my 2026 Year in Review from what you remember about me and our chats this year, as an interactive story I can tap through on my phone. Only use what you actually know. Write "about" before any estimate, and skip a slide instead of guessing.
+
+One idea per screen:
+1. Cover: "Your 2026 with ChatGPT" and a "Let's go" button.
+2. About how many things I asked you to help with, huge on the screen.
+3. Where my year went (work, home, money, health, family, food, travel, learning, or other), as percentages.
+4. My top 5 uses, ranked, one plain sentence each.
+5. My most useful chat: what I asked, what we figured out, and what it helped me do.
+6. Three things I learned by asking you.
+7. Unfinished business: things I started asking about and never came back to.
+8. How my asking changed, plus one tip.
+9. My 2027 plan: three everyday tasks I still do by hand that you could help with.
+10. A 9:16 share card with my top use, my most useful chat and my 2027 plan.
+
+The look: tall 9:16 phone screens in a bold neon style, deep purple and black backgrounds with blocks of hot pink, lime green, orange, yellow and cyan, oversized numbers, starburst and sticker shapes, a thick rounded bold font and animated slides. Tap right to go forward and left to go back, with progress bars across the top. Use no logos.
+```
+
+Just a heads up, ChatGPT draws a new design every time you run it, so it won't look like the page above, and I made mine on ChatGPT Plus and haven't tested Sites on the free plan.
+
+## How I made it
+
+I built this whole page with Claude Code, without writing the code myself. I described the slides, the look and the one rule that mattered most to me (nothing you paste ever leaves your phone), and Claude Code built it, then play tested every slide at phone size.
+
+## Run it on your computer
+
+The page has to run from a little local web server, so double-clicking `index.html` won't work. Open Terminal inside this folder and run:
+
+```bash
+python3 -m http.server 8766
+```
+
+Then go to http://localhost:8766 in your browser. Add `?sample` to the end of the address to jump straight into the sample year.
+
+Want your own copy online? Upload this folder to a GitHub repository, then go to Settings, then Pages, and pick the `main` branch and the root folder. There's no build step.
+
+## What's in each file
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The start screen and the story player |
+| `css/style.css` | All the styling, colors and animations |
+| `js/prompt.js` | The prompt and the sample year |
+| `js/parse.js` | Reads the pasted reply and fixes the small mistakes chats make (curly quotes, extra commas, a sentence before the code) |
+| `js/slides.js` | Builds each slide, and skips any slide your AI didn't have enough for |
+| `js/card.js` | Draws your share card as an image you can save |
+| `js/app.js` | Wires it all together: copy, paste, tapping and saving |
+
+## License and credits
+
+It's MIT licensed, so you can copy it, change it and share it. If you build your own version, keeping the "Made with Claude Code by That AI Putzing Girl" line is totally up to you.
+
+This isn't made by or connected to OpenAI, Anthropic or Spotify. It just reads the text you paste in.
