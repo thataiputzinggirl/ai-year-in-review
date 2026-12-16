@@ -9,7 +9,9 @@ It works on your phone, and you don't need to download anything or make an accou
 | | | |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/cover.jpg" height="420" alt="The cover, with the year and which AI made it"> | <img src="docs/screenshots/big-number.jpg" height="420" alt="About how many things you asked for help with, and your most-asked thing"> | <img src="docs/screenshots/where-your-year-went.jpg" height="420" alt="A donut chart of where your year went"> |
-| <img src="docs/screenshots/unfinished-business.jpg" height="420" alt="Unfinished business, drawn as trips that never arrived"> | <img src="docs/screenshots/the-verdict.jpg" height="420" alt="The verdict: which type of AI user you are, with two pieces of evidence"> | <img src="docs/screenshots/share-card.jpg" height="420" alt="The share card you can save and post, with your type and four findings"> |
+| <img src="docs/screenshots/top-uses.jpg" height="420" alt="Your top 5 uses, ranked"> | <img src="docs/screenshots/most-useful-chat.jpg" height="420" alt="Your most useful chat: what you asked and what it helped you do"> | <img src="docs/screenshots/lessons.jpg" height="420" alt="Three things you learned by asking"> |
+| <img src="docs/screenshots/unfinished-business.jpg" height="420" alt="Unfinished business, drawn as trips that never arrived"> | <img src="docs/screenshots/how-you-changed.jpg" height="420" alt="How your asking changed, with one tip for next year"> | <img src="docs/screenshots/the-verdict.jpg" height="420" alt="The verdict: which type of AI user you are, with two pieces of evidence"> |
+| <img src="docs/screenshots/2027-plan.jpg" height="420" alt="Your 2027 plan as a ticket from 2026 to 2027"> | <img src="docs/screenshots/last-screen.jpg" height="420" alt="The last screen, where you save your share card"> | <img src="docs/screenshots/share-card.jpg" height="420" alt="The share card you can save and post, with your type and four findings"> |
 
 These screenshots use a made-up sample year, so yours will show your own.
 
